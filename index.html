@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LedgerLit | Digital Book Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: #e5e7eb;
+    }
+
+    header {
+      padding: 40px 20px 30px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      margin: 0;
+      color: #7dd3fc;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 1rem;
+      color: #94a3b8;
+    }
+
+    main {
+      max-width: 40%;
+      margin: 0 auto;
+      padding: 30px 20px 60px;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .book-card {
+      background: linear-gradient(180deg, #020617, #020617cc);
+      border: 1px solid #1e293b;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+
+    .book-cover {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #020617;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid #1e293b;
+    }
+
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .book-card h3 {
+      margin: 6px 0 8px;
+      font-size: 1.2rem;
+      color: #f8fafc;
+    }
+
+    .book-card p {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+
+    .download-btn {
+      margin-top: auto;
+      padding: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #020617;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .download-btn:hover {
+      transform: scale(1.03);
+      opacity: 0.95;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 30px;
+      font-size: 0.85rem;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>LedgerLit</h1>
+  <p>Your Digital Book Download</p>
+</header>
+
+<main>
+  <div class="book-grid" id="bookGrid"></div>
+</main>
+
+<footer>
+  © 2025 LedgerLit · Built for curious minds
+</footer>
+
+<script>
+    const downloadCount = 0
+  const books = [
+    {
+      title: "AWS Service Selector",
+      description: "A decision driven guide to choosing the right AWS services using practical decision trees and real-world use cases.",
+      cover: "awsServiceSelector.png",
+      file: "AWS_Service_Selector_Template.pdf"
+    },
+    
+  ];
+
+  const bookGrid = document.getElementById("bookGrid");
+
+  books.forEach(book => {
+    const card = document.createElement("div");
+    card.className = "book-card";
+
+    card.innerHTML = `
+      <div class="book-cover">
+        <img src="${book.cover}" alt="${book.title}">
+      </div>
+      <h3>${book.title}</h3>
+      <p>${book.description}</p>
+      <button class="download-btn">Download</button>
+    `;
+
+    card.querySelector("button").addEventListener("click", () => {
+        
+            const link = document.createElement("a");
+      link.href = book.file;
+      link.download = "";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+         setTimeout(() => {
+    window.location.href = "https://paystack.shop/ledgerlit"; // <-- your redirect page
+  }, 2000);
+    });
+
+    bookGrid.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
